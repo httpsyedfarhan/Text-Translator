@@ -10,7 +10,7 @@ function App() {
   const Translate = async () =>  {
     setLoading(true)
     try { 
-      const response = await axios.post("http://localhost:5000/translate", {
+      const response = await axios.post("https://text-translator-rqme.onrender.com/translate", {
         text: textInput,
         target: selectValue
       });
