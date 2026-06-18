@@ -3,24 +3,39 @@ import  axios from "axios"
 import { LoaderCircle} from "lucide-react"
 
 function App() {
-  const [ textInput , setTextInput ] = useState(" ")
-  const [ selectValue , setSelectValue ] = useState(" ")
-  const [ result , setResult ] = useState(" ")
+  const [ textInput , setTextInput ] = useState("")
+  const [ selectValue , setSelectValue ] = useState("")
+  const [ result , setResult ] = useState("")
   const [ loading , setLoading ] = useState(false)
   const Translate = async () =>  {
     setLoading(true)
     try { 
-      const response = await axios.post("https://text-translator-rqme.onrender.com/translate", {
-        text: textInput,
-        target: selectValue
-      });
-      setResult(response.data);
-    } catch (error) {
-      console.error("Error in translation:", error);
-      setResult("Translation failed");
+      const options = {
+      method: 'POST',
+      url: 'https://google-translator9.p.rapidapi.com/v2',
+      headers: {
+         'x-rapidapi-key': '145e253010msh1d01b0b08f34b95p1a5f23jsnfe46dd28b8b7',
+         'x-rapidapi-host': 'google-translator9.p.rapidapi.com',
+        'Content-Type': 'application/json'
+       },
+       data: {
+       q: `${textInput}`,
+      source: 'en',
+      target: `${selectValue}`,
+      format: 'text'
+     }
+};
+
+    const response = await axios.request(options)
+    console.log(response.data.data.translations[0].translatedText) 
+    setResult(response.data.data.translations[0].translatedText)
+    setLoading(false)
+  } catch (error) {
+        setLoading(false)
+        console.log("error in translation:",error)
+        
     }
-      setLoading(false);
-    };
+  }
  return (
     <div className="h-screen w-screen bg-yellow-100 flex items-center justify-center">
       <div className="flex flex-col gap-y-20 items-center justify-center"> 
